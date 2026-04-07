@@ -9,7 +9,8 @@ public class CoinAnimations : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        if (anim == null)
+            anim = GetComponent<Animator>();
     }
 
     // Update is called once per frame

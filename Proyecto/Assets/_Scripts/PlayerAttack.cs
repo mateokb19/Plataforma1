@@ -20,10 +20,15 @@ public class PlayerAttack : MonoBehaviour
             {
                 _rb.AddForce(transform.up * bounceForce, ForceMode2D.Impulse);
                 collision.GetComponent<EnemyMovement>().canMove = false;
+
+                EnemyAni enemyAni = collision.GetComponent<EnemyAni>();
+                if (enemyAni != null)
+                    enemyAni.PlayDeath();
+
                 Destroy(collision.gameObject, 0.5f);
 
             }
-         
+
         }
     }
 

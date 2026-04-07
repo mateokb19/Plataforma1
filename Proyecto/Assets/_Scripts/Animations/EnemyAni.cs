@@ -4,15 +4,19 @@ using UnityEngine;
 
 public class EnemyAni : MonoBehaviour
 {
-    // Start is called before the first frame update
+    private Animator _animator;
+    private bool _isDead = false;
+
     void Start()
     {
-        
+        _animator = GetComponent<Animator>();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void PlayDeath()
     {
-        
+        if (_isDead) return;
+        _isDead = true;
+
+        _animator.SetBool("Die", true);
     }
 }
